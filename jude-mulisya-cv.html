@@ -62,6 +62,7 @@
     .sheet {
       width: 210mm;
       height: 297mm;
+      min-height: 297mm;
       max-height: 297mm;
       background: var(--bg);
       display: flex;
@@ -187,7 +188,8 @@
       font-size: 10px;
       line-height: 1.58;
       color: var(--ink-secondary);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
     }
 
     .profile-box strong {
@@ -201,7 +203,9 @@
       grid-template-columns: 1fr 1.82fr;
       gap: 16px;
       flex: 1;
-      margin-bottom: 10px;
+      min-height: 0;
+      margin-bottom: 0;
+      align-items: stretch;
     }
 
     /* Left Sidebar */
@@ -209,14 +213,47 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 14px;
+      min-height: 0;
       height: 100%;
+    }
+
+    .col-left .neo-card {
+      flex-shrink: 0;
+    }
+
+    .col-left .neo-card:first-of-type {
+      flex: 1;
+      min-height: 0;
     }
 
     /* Right Main Column */
     .col-right {
       display: flex;
       flex-direction: column;
+      min-height: 0;
       height: 100%;
+    }
+
+    .col-right > .neo-card {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .col-left .card-body {
+      gap: 7px;
+      padding: 12px 14px 14px;
+    }
+
+    .col-left .neo-card:first-of-type .card-body {
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .col-left .tooling-group {
+      gap: 3px;
     }
 
     /* Neobrutalist Section Card */
@@ -258,7 +295,10 @@
 
     .col-right .card-body {
       padding: 16px 18px 18px;
-      gap: 0;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+      justify-content: space-between;
     }
 
     /* Stack & Tooling Groups */
@@ -280,11 +320,11 @@
     }
 
     .tooling-title::before {
-      content: "↳";
-      font-family: var(--font-mono);
-      font-weight: 600;
+      content: "▪";
+      font-weight: 700;
       font-size: 9px;
-      color: var(--ink-muted);
+      color: var(--ink);
+      line-height: 1;
     }
 
     .tooling-tags {
@@ -300,6 +340,27 @@
       margin-bottom: 6px;
     }
 
+      .edu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .edu-top .edu-degree {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .edu-dates {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .edu-degree {
       font-size: 9.8px;
       font-weight: 800;
@@ -308,9 +369,10 @@
     }
 
     .edu-school {
-      font-size: 8.8px;
+      font-size: 9.5px;
+      font-weight: 400;
       color: var(--ink-secondary);
-      line-height: 1.42;
+      line-height: 1.35;
       margin-top: 3px;
     }
 
@@ -326,6 +388,13 @@
       color: var(--ink);
       line-height: 1.38;
       margin-bottom: 8px;
+    }
+
+    .edu-cert-block .edu-cert-item {
+      font-size: 9.5px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      line-height: 1.35;
     }
 
     .edu-cert-block .edu-box:last-child {
@@ -367,15 +436,12 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px dashed #D5D2C8;
+      flex-shrink: 0;
     }
 
-    .job-item:last-child {
-      padding-bottom: 2px;
-      margin-bottom: 0;
-      border-bottom: none;
+    .job-item:not(:last-child) {
+      border-bottom: 1px dashed #D5D2C8;
+      padding-bottom: 12px;
     }
 
     .job-top {
@@ -432,17 +498,22 @@
       color: #173809;
       background: #ECF8D7;
       border: 1px solid #111;
-      padding: 4px 10px;
+      padding: 6px 10px;
       border-radius: 3px;
       box-sizing: border-box;
       width: 100%;
       display: flex;
-      justify-content: space-evenly;
+      justify-content: flex-start;
       align-items: center;
       flex-wrap: wrap;
-      gap: 5px 8px;
+      gap: 6px 10px;
       box-shadow: 1.5px 1.5px 0px #111;
-      margin-bottom: 6px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .job-tech-bar--even {
+      justify-content: space-evenly;
     }
 
     .job-tech-bar span {
@@ -453,8 +524,8 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-top: 2px;
+      gap: 9px;
+      margin-top: 0;
     }
 
     .job-bullets li {
@@ -487,6 +558,7 @@
         box-shadow: none;
         height: 297mm;
         max-height: 297mm;
+        overflow: hidden;
       }
     }
   </style>
@@ -496,7 +568,7 @@
   <div class="sheet">
     <!-- Top Utility Bar -->
     <div class="top-strip">
-      <div>CURRICULUM VITAE // 2026 EDITION</div>
+      <div>CURRICULUM VITAE</div>
     </div>
 
     <!-- Header Zone -->
@@ -505,7 +577,7 @@
         <h1 class="name-title">Jude Mulisya</h1>
         <div class="role-capsule">
           <span>Creative Technologist</span>
-          <span class="dot">//</span>
+          <span class="dot">-</span>
           <span>Full-Stack Product Engineer</span>
         </div>
       </div>
@@ -543,23 +615,18 @@
           </div>
           <div class="card-body">
             <div class="tooling-group">
-              <div class="tooling-title">Engineering & Web</div>
-              <div class="tooling-tags">TypeScript · JavaScript · React · Next.js · Supabase · PostgreSQL · Tailwind CSS · Vercel · Vitest · Playwright · Resend · REST APIs</div>
-            </div>
-
-            <div class="tooling-group">
-              <div class="tooling-title">Mobile & Monetization</div>
-              <div class="tooling-tags">Capacitor · Android · Android Studio · Google Play Console · Google Play ASO · Stripe · Polar · RevenueCat · Vercel</div>
+              <div class="tooling-title">Engineering (Web & Mobile)</div>
+              <div class="tooling-tags">TypeScript · JavaScript · React · Next.js · Supabase · PostgreSQL · Tailwind CSS · Vercel · VS Code · Cursor · Codex · Claude · Git/GitHub · authentication · APIs · server actions · deployment · Vitest · Playwright · Resend · Remotion · Android Studio · Google Play Console · Stripe · Polar · RevenueCat</div>
             </div>
 
             <div class="tooling-group">
               <div class="tooling-title">Design, 3D & Media</div>
-              <div class="tooling-tags">Figma · Framer · Webflow · Blender 3D · Cinema 4D · After Effects · Remotion · Illustrator · Photoshop</div>
+              <div class="tooling-tags">Figma · Framer · Webflow · Illustrator · InDesign · Photoshop · Canva · Clip Studio Paint · Blender 3D · Cinema 4D · After Effects</div>
             </div>
 
             <div class="tooling-group">
-              <div class="tooling-title">AI, Crawling & Automation</div>
-              <div class="tooling-tags">Vercel AI SDK · Tool Calling · MCP Protocol · OpenClaw · Hermes · Apify · Firecrawl · Notion CMS Sync · Make · Zapier</div>
+              <div class="tooling-title">AI & Automation</div>
+              <div class="tooling-tags">Prompt engineering · MCP Protocol · OpenClaw · Hermes · Apify · Firecrawl · Notion integration · Make &amp; Zapier automation · Vercel AI SDK</div>
             </div>
           </div>
         </section>
@@ -571,25 +638,33 @@
           </div>
           <div class="card-body">
             <div class="edu-box">
-              <div class="edu-degree">BSc, Creative Media & Game Technologies</div>
+              <div class="edu-top">
+                <div class="edu-degree">BSc, Creative Media & Game Technologies</div>
+                <div class="edu-dates">2017 – 2020</div>
+              </div>
               <div class="edu-school">Saxion University of Applied Sciences (Netherlands)</div>
             </div>
             <div class="edu-box">
-              <div class="edu-degree">Design & Architecture (INDA)</div>
+              <div class="edu-top">
+                <div class="edu-degree">Design & Architecture (INDA)</div>
+                <div class="edu-dates">2016 – 2017</div>
+              </div>
               <div class="edu-school">Chulalongkorn University (International Program)</div>
             </div>
             <div class="edu-box">
-              <div class="edu-degree">International Baccalaureate (IB) Diploma</div>
-              <div class="edu-school">Bilingual Diploma</div>
+              <div class="edu-top">
+                <div class="edu-degree">International Baccalaureate (IB) Diploma</div>
+                <div class="edu-dates">2014 – 2016</div>
+              </div>
+              <div class="edu-school">Diploma Programme</div>
             </div>
             <div class="edu-cert-block">
               <div class="edu-cert-heading">Certifications</div>
               <div class="edu-box">
-                <div class="edu-degree">The Data Analyst Course: Complete Data Analyst Bootcamp</div>
+                <div class="edu-cert-item">The Data Analyst Course: Complete Data Analyst Bootcamp</div>
               </div>
               <div class="edu-box">
-                <div class="edu-degree">Learning Data Analytics</div>
-                <div class="edu-school">LinkedIn Learning</div>
+                <div class="edu-cert-item">Learning Data Analytics - LinkedIn Learning</div>
               </div>
             </div>
           </div>
@@ -632,7 +707,7 @@
             <!-- Clariflow -->
             <article class="job-item">
               <div class="job-top">
-                <div class="job-role">Clariflow <span>// Founder & Full-Stack Product Engineer</span></div>
+                <div class="job-role">Clariflow <span>- Founder & Full-Stack Product Engineer</span></div>
                 <div class="job-dates">2026 – Present · Remote</div>
               </div>
               <div class="job-tech-bar">
@@ -651,37 +726,38 @@
                 <li><strong>Visual Identity & UI/UX Systems:</strong> Directed complete brand identity and product design from wireframes to high-fidelity Figma prototypes; built responsive and full featured desktop and mobile experiences.</li>
                 <li><strong>Mobile Client & Google Play Release:</strong> Packaged and published mobile app using Android Studio (Capacitor) with native Google OAuth / Capgo social login, deep links, and optimized discoverability with Google Play Store release management (ASO).</li>
                 <li><strong>Billing & Webhook Infrastructure:</strong> Executed billing and payment channels using Polar.sh (powered by Stripe) for web subscriptions and RevenueCat for Google Play in-app purchases.</li>
-                <li><strong>Content CMS, Crawling & Growth:</strong> Engineered headless CMS pipelines using the Notion API; implemented data gathering pipelines using Apify and Firecrawl; executed multi-channel growth campaigns (motion/reels, statics, targeted ads) driven by user demographic research, SEO, and AEO (Answer Engine Optimization).</li>
+                <li><strong>Growth Operations & Content CMS:</strong> Designed a Notion-based CMS for content scheduling, performance stats feedback, and goal tracking; leveraged web crawling (Apify, Firecrawl) and lead generation tools (Explee) to drive targeted multi-channel campaigns (reels, statics, SEO/AEO/ASO).</li>
               </ul>
             </article>
 
             <!-- Catabatics -->
             <article class="job-item">
               <div class="job-top">
-                <div class="job-role">Catabatics <span>// Creative Technologist</span></div>
+                <div class="job-role">Catabatics <span>(Hydrotech Startup)</span> <span>- Creative Technologist</span></div>
                 <div class="job-dates">2026 · Contract</div>
               </div>
-              <div class="job-tech-bar">
+              <div class="job-tech-bar job-tech-bar--even">
                 <span>Brand Identity</span>
-                <span>UI/UX</span>
                 <span>Figma</span>
                 <span>Framer</span>
-                <span>Webflow</span>
-                <span>Technical Research</span>
+                <span>Illustrator</span>
+                <span>InDesign</span>
+                <span>Market Research</span>
               </div>
               <ul class="job-bullets">
-                <li><strong>Brand & Interface Systems:</strong> Designed brand identity systems, typography hierarchies, and digital web presentation touchpoints using Figma, Framer, and Webflow.</li>
-                <li><strong>Technical Research & Venture Positioning:</strong> Conducted architectural research into proposed venture technologies, identifying technical assumptions, operational risks, and market differentiation; shaped narrative flow for investor decks and executive summaries.</li>
+                <li><strong>Brand & Visual Systems:</strong> Developed logo direction, visual-system exploration, and presentation assets for a greenhouse-cooling hydrotech venture.</li>
+                <li><strong>Web, Pitch & Copy:</strong> Designed website and investor-facing materials in Figma, Framer, Illustrator, and InDesign; shaped hierarchy, narrative flow, and copy across web, pitch, and positioning.</li>
+                <li><strong>Research & Venture Framing:</strong> Assessed core technology assumptions, risks, and practical implications; conducted competitor and market-positioning research; refined product messaging around use case, audience, and differentiation.</li>
               </ul>
             </article>
 
             <!-- Creative Freelance -->
             <article class="job-item">
               <div class="job-top">
-                <div class="job-role">Creative Freelance & Writing <span>// Technologist & Writer</span></div>
+                <div class="job-role">Creative Freelance & Writing <span>- Technologist & Writer</span></div>
                 <div class="job-dates">2016 – 2023</div>
               </div>
-              <div class="job-tech-bar">
+              <div class="job-tech-bar job-tech-bar--even">
                 <span>Blender 3D</span>
                 <span>Cinema 4D</span>
                 <span>Motion Graphics</span>
