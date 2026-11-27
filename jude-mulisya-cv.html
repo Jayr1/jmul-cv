@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jude Mulisya — Creative Technologist & Full-Stack Product Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    :root {
+      --bg: #F7F5EE;
+      --card-bg: #FFFFFF;
+      --ink: #111111;
+      --ink-secondary: #374151;
+      --ink-muted: #6B7280;
+      
+      /* Neobrutalist Accents */
+      --neo-shadow: 4px 4px 0px #111111;
+      --neo-shadow-sm: 2.5px 2.5px 0px #111111;
+      --neo-shadow-pill: 2px 2px 0px #111111;
+      --neo-border: 1.5px solid #111111;
+      --neo-border-thick: 2px solid #111111;
+      
+      /* Pastel Section Tints */
+      --tint-lime: #D9F99D;
+      --tint-lavender: #E0E7FF;
+      --tint-yellow: #FEF08A;
+      --tint-peach: #FED7AA;
+      --tint-sky: #BAE6FD;
+      --tint-mint: #BBF7D0;
+
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      background-color: #D8D5CC;
+      font-family: var(--font-body);
+      color: var(--ink);
+      line-height: 1.42;
+      display: flex;
+      justify-content: center;
+      padding: 20px 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.15);
+      position: relative;
+      overflow: hidden;
+      padding: 24px 30px 18px 30px;
+    }
+
+    /* Top Strip */
+    .top-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding-bottom: 7px;
+      border-bottom: var(--neo-border);
+    }
+
+    /* Header Zone */
+    .header-zone {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 13px 0 12px 0;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .name-title {
+      font-family: var(--font-display);
+      font-size: 45px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .role-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: var(--neo-border);
+      border-radius: 20px;
+      padding: 3.5px 12px;
+      box-shadow: var(--neo-shadow-sm);
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .role-capsule span.dot {
+      color: var(--ink-muted);
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .contact-pill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: flex-end;
+      font-family: var(--font-mono);
+      font-size: 8.8px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 0;
+      background: none;
+      border: none;
+      box-shadow: none;
+    }
+
+    .contact-pill a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-pill a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-tag {
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: none;
+      color: var(--ink-muted);
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    /* Profile statement */
+    .profile-box {
+      padding: 0 2px 4px;
+      font-size: 10px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+
+    .profile-box strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.82fr;
+      gap: 16px;
+      flex: 1;
+      margin-bottom: 10px;
+    }
+
+    /* Left Sidebar */
+    .col-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    /* Right Main Column */
+    .col-right {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* Neobrutalist Section Card */
+    .neo-card {
+      background: var(--card-bg);
+      border: var(--neo-border);
+      border-radius: 6px;
+      box-shadow: var(--neo-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6.5px 12px;
+      border-bottom: var(--neo-border);
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .card-head.lime { background: var(--tint-lime); }
+    .card-head.lavender { background: var(--tint-lavender); }
+    .card-head.yellow { background: var(--tint-yellow); }
+    .card-head.peach { background: var(--tint-peach); }
+
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .col-right .card-body {
+      padding: 16px 18px 18px;
+      gap: 0;
+    }
+
+    /* Stack & Tooling Groups */
+    .tooling-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tooling-title {
+      font-family: var(--font-body);
+      font-size: 9.8px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tooling-title::before {
+      content: "↳";
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 9px;
+      color: var(--ink-muted);
+    }
+
+    .tooling-tags {
+      font-family: var(--font-body);
+      font-size: 9.5px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+    }
+
+    /* Education Items */
+    .edu-box {
+      margin-bottom: 6px;
+    }
+
+    .edu-degree {
+      font-size: 9.8px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
+    .edu-school {
+      font-size: 8.8px;
+      color: var(--ink-secondary);
+      line-height: 1.42;
+      margin-top: 3px;
+    }
+
+    .edu-cert-block {
+      margin-top: 2px;
+      padding-top: 8px;
+      border-top: 1px dashed #D5D2C8;
+    }
+
+    .edu-cert-block .edu-cert-heading {
+      font-size: 9.8px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.38;
+      margin-bottom: 8px;
+    }
+
+    .edu-cert-block .edu-box:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Languages Tabular */
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed #D5D2C8;
+    }
+
+    .lang-row:last-child {
+      border-bottom: none;
+    }
+
+    .lang-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .lang-level {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #F1EFE8;
+      border: 1px solid #C8C5BC;
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    /* Experience Items */
+    .job-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed #D5D2C8;
+    }
+
+    .job-item:last-child {
+      padding-bottom: 2px;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .job-role {
+      flex: 1;
+      min-width: 0;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .job-role span {
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .job-dates {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      padding: 0;
+      background: none;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .job-dates::before {
+      content: "";
+      display: block;
+      width: 0;
+      height: 13px;
+      border-left: 1.5px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .job-tech-bar {
+      font-family: var(--font-mono);
+      font-size: 7.8px;
+      font-weight: 700;
+      color: #173809;
+      background: #ECF8D7;
+      border: 1px solid #111;
+      padding: 4px 10px;
+      border-radius: 3px;
+      box-sizing: border-box;
+      width: 100%;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px 8px;
+      box-shadow: 1.5px 1.5px 0px #111;
+      margin-bottom: 6px;
+    }
+
+    .job-tech-bar span {
+      white-space: nowrap;
+    }
+
+    .job-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .job-bullets li {
+      font-size: 8.8px;
+      line-height: 1.52;
+      color: var(--ink-secondary);
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .job-bullets li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--ink);
+      font-size: 9px;
+    }
+
+    .job-bullets li strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .sheet {
+        box-shadow: none;
+        height: 297mm;
+        max-height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sheet">
+    <!-- Top Utility Bar -->
+    <div class="top-strip">
+      <div>CURRICULUM VITAE // 2026 EDITION</div>
+    </div>
+
+    <!-- Header Zone -->
+    <header class="header-zone">
+      <div class="header-left">
+        <h1 class="name-title">Jude Mulisya</h1>
+        <div class="role-capsule">
+          <span>Creative Technologist</span>
+          <span class="dot">//</span>
+          <span>Full-Stack Product Engineer</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="contact-pill-list">
+          <div class="contact-pill">
+            <span class="contact-tag">MAIL</span>
+            <a href="mailto:judemulisya@gmail.com">judemulisya@gmail.com</a>
+          </div>
+          <div class="contact-pill">
+            <span class="contact-tag">WEB</span>
+            <a href="https://clariflow.net" target="_blank">clariflow.net</a>
+          </div>
+          <div class="contact-pill">
+            <span class="contact-tag">GIT</span>
+            <a href="https://github.com/Judem7" target="_blank">github.com/Judem7</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Profile Statement Box with Solid Offset Shadow -->
+    <div class="profile-box">
+      <strong>Interdisciplinary creative technologist and full-stack product engineer</strong> bridging product strategy, UI/UX design systems, modern web & mobile engineering, and agentic AI.
+    </div>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+      <!-- Left Column: Stack, Education, Languages -->
+      <aside class="col-left">
+        <!-- Core Stack & Systems Card -->
+        <section class="neo-card">
+          <div class="card-head lavender">
+            <span>Stack & Systems</span>
+          </div>
+          <div class="card-body">
+            <div class="tooling-group">
+              <div class="tooling-title">Engineering & Web</div>
+              <div class="tooling-tags">TypeScript · JavaScript · React · Next.js · Supabase · PostgreSQL · Tailwind CSS · Vercel · Vitest · Playwright · Resend · REST APIs</div>
+            </div>
+
+            <div class="tooling-group">
+              <div class="tooling-title">Mobile & Monetization</div>
+              <div class="tooling-tags">Capacitor · Android · Android Studio · Google Play Console · Google Play ASO · Stripe · Polar · RevenueCat · Vercel</div>
+            </div>
+
+            <div class="tooling-group">
+              <div class="tooling-title">Design, 3D & Media</div>
+              <div class="tooling-tags">Figma · Framer · Webflow · Blender 3D · Cinema 4D · After Effects · Remotion · Illustrator · Photoshop</div>
+            </div>
+
+            <div class="tooling-group">
+              <div class="tooling-title">AI, Crawling & Automation</div>
+              <div class="tooling-tags">Vercel AI SDK · Tool Calling · MCP Protocol · OpenClaw · Hermes · Apify · Firecrawl · Notion CMS Sync · Make · Zapier</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Education Card -->
+        <section class="neo-card">
+          <div class="card-head yellow">
+            <span>Education & Honors</span>
+          </div>
+          <div class="card-body">
+            <div class="edu-box">
+              <div class="edu-degree">BSc, Creative Media & Game Technologies</div>
+              <div class="edu-school">Saxion University of Applied Sciences (Netherlands)</div>
+            </div>
+            <div class="edu-box">
+              <div class="edu-degree">Design & Architecture (INDA)</div>
+              <div class="edu-school">Chulalongkorn University (International Program)</div>
+            </div>
+            <div class="edu-box">
+              <div class="edu-degree">International Baccalaureate (IB) Diploma</div>
+              <div class="edu-school">Bilingual Diploma</div>
+            </div>
+            <div class="edu-cert-block">
+              <div class="edu-cert-heading">Certifications</div>
+              <div class="edu-box">
+                <div class="edu-degree">The Data Analyst Course: Complete Data Analyst Bootcamp</div>
+              </div>
+              <div class="edu-box">
+                <div class="edu-degree">Learning Data Analytics</div>
+                <div class="edu-school">LinkedIn Learning</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Languages Card -->
+        <section class="neo-card">
+          <div class="card-head peach">
+            <span>Languages</span>
+          </div>
+          <div class="card-body">
+            <div class="lang-row">
+              <span class="lang-name">English</span>
+              <span class="lang-level">Native</span>
+            </div>
+            <div class="lang-row">
+              <span class="lang-name">Swahili</span>
+              <span class="lang-level">Native</span>
+            </div>
+            <div class="lang-row">
+              <span class="lang-name">Dutch</span>
+              <span class="lang-level">Working Proficiency</span>
+            </div>
+            <div class="lang-row">
+              <span class="lang-name">French</span>
+              <span class="lang-level">Intermediate</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Column: Experience -->
+      <main class="col-right">
+        <!-- Selected Experience Card -->
+        <section class="neo-card">
+          <div class="card-head lime">
+            <span>Selected Experience</span>
+          </div>
+          <div class="card-body">
+            <!-- Clariflow -->
+            <article class="job-item">
+              <div class="job-top">
+                <div class="job-role">Clariflow <span>// Founder & Full-Stack Product Engineer</span></div>
+                <div class="job-dates">2026 – Present · Remote</div>
+              </div>
+              <div class="job-tech-bar">
+                <span>TypeScript</span>
+                <span>Next.js</span>
+                <span>Supabase</span>
+                <span>Vercel</span>
+                <span>Capacitor</span>
+                <span>Polar (Stripe)</span>
+                <span>RevenueCat</span>
+                <span>Figma</span>
+                <span>Notion CMS</span>
+              </div>
+              <ul class="job-bullets">
+                <li><strong>Full-Stack Web Architecture:</strong> Engineered and deployed end-to-end web application on Vercel using Next.js, React, and TypeScript, with Supabase as the PostgreSQL database and auth layer.</li>
+                <li><strong>Visual Identity & UI/UX Systems:</strong> Directed complete brand identity and product design from wireframes to high-fidelity Figma prototypes; built responsive and full featured desktop and mobile experiences.</li>
+                <li><strong>Mobile Client & Google Play Release:</strong> Packaged and published mobile app using Android Studio (Capacitor) with native Google OAuth / Capgo social login, deep links, and optimized discoverability with Google Play Store release management (ASO).</li>
+                <li><strong>Billing & Webhook Infrastructure:</strong> Executed billing and payment channels using Polar.sh (powered by Stripe) for web subscriptions and RevenueCat for Google Play in-app purchases.</li>
+                <li><strong>Content CMS, Crawling & Growth:</strong> Engineered headless CMS pipelines using the Notion API; implemented data gathering pipelines using Apify and Firecrawl; executed multi-channel growth campaigns (motion/reels, statics, targeted ads) driven by user demographic research, SEO, and AEO (Answer Engine Optimization).</li>
+              </ul>
+            </article>
+
+            <!-- Catabatics -->
+            <article class="job-item">
+              <div class="job-top">
+                <div class="job-role">Catabatics <span>// Creative Technologist</span></div>
+                <div class="job-dates">2026 · Contract</div>
+              </div>
+              <div class="job-tech-bar">
+                <span>Brand Identity</span>
+                <span>UI/UX</span>
+                <span>Figma</span>
+                <span>Framer</span>
+                <span>Webflow</span>
+                <span>Technical Research</span>
+              </div>
+              <ul class="job-bullets">
+                <li><strong>Brand & Interface Systems:</strong> Designed brand identity systems, typography hierarchies, and digital web presentation touchpoints using Figma, Framer, and Webflow.</li>
+                <li><strong>Technical Research & Venture Positioning:</strong> Conducted architectural research into proposed venture technologies, identifying technical assumptions, operational risks, and market differentiation; shaped narrative flow for investor decks and executive summaries.</li>
+              </ul>
+            </article>
+
+            <!-- Creative Freelance -->
+            <article class="job-item">
+              <div class="job-top">
+                <div class="job-role">Creative Freelance & Writing <span>// Technologist & Writer</span></div>
+                <div class="job-dates">2016 – 2023</div>
+              </div>
+              <div class="job-tech-bar">
+                <span>Blender 3D</span>
+                <span>Cinema 4D</span>
+                <span>Motion Graphics</span>
+                <span>Creative Coding</span>
+                <span>Technical Writing</span>
+              </div>
+              <ul class="job-bullets">
+                <li><strong>3D & Digital Media:</strong> Produced commissioned digital art, visual brand assets, motion design, and concept art using Blender 3D, Cinema 4D, After Effects, and Photoshop.</li>
+                <li><strong>Creative Coding & Prototyping:</strong> Built generative visual experiments and interactive browser prototypes using p5.js and Processing.js.</li>
+                <li><strong>Academic & Technical Writing:</strong> Delivered specialized research, academic ghost-writing, and editing for university students and professionals via Expwrite.com; maintained technical essay publications.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

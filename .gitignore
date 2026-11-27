@@ -1,0 +1,8 @@
+# Local preview / render artifacts (regenerate from HTML)
+*.pdf
+preview.png
+preview-v2.png
+
+# OS
+.DS_Store
+Thumbs.db
