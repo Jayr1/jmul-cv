@@ -20,6 +20,5 @@ Use the browser **Print** dialog (target: **Save as PDF**, paper: **A4**). Backg
 
 | File | Purpose |
 |------|---------|
-| `jude-mulisya-cv.html` | Current CV (canonical) |
-| `jude-mulisya-cv-v2.html` | Alternate layout snapshot |
-| `render.ps1` / `check-heights*.mjs` | Optional local PDF/layout helpers |
+| `jude-mulisya-cv.html` | CV (canonical) |
+| `render.ps1` / `check-heights.mjs` | Optional local PDF/layout helpers |

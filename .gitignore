@@ -1,7 +1,9 @@
 # Local preview / render artifacts (regenerate from HTML)
 *.pdf
 preview.png
-preview-v2.png
+
+# v2 drafts (local only)
+*-v2.*
 
 # OS
 .DS_Store
