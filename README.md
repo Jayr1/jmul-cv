@@ -1,4 +1,4 @@
-# Jude Mulisya — CV (HTML)
+# J Mul— CV (HTML)
 
 Neo-brutalist A4 curriculum vitae, built as a single self-contained HTML file (Google Fonts, print-ready).
 
